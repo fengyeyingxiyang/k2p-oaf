@@ -8,6 +8,9 @@ on:
         default: "openwrt-23.05"
         required: true
 
+permissions:
+  contents: write
+
 env:
   REPO_URL: https://github.com/immortalwrt/immortalwrt
   OAF_URL: https://github.com/destan19/OpenAppFilter
@@ -73,3 +76,11 @@ jobs:
         with:
           name: k2p-oaf-firmware
           path: out/*
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: k2p-oaf-${{ github.run_number }}
+          name: K2P ImmortalWrt + OAF #${{ github.run_number }}
+          body: "ImmortalWrt ${{ inputs.branch }} + OpenAppFilter, Phicomm K2P. Flash the sysupgrade.bin."
+          files: out/*
